@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Natia — My Portfolio</title>
+
+  <!-- Google Fonts: Chunky editorial display, clean sans-serif, and handwritten script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom Tailwind Configuration & Scrapbook Styling -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blushLight: '#FADCE6',
+            blushStripe: '#F5C6D6',
+            creamPaper: '#FDFBF7',
+            magentaBold: '#C82368',
+            magentaHover: '#A81A55',
+            sageBanner: '#CBE3DC',
+            charcoalInk: '#2A2426',
+            stickyYellow: '#FFF5CC',
+            softLilac: '#EFE7FA'
+          },
+          fontFamily: {
+            display: ['Fraunces', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            hand: ['Caveat', 'cursive'],
+          },
+          boxShadow: {
+            'scrapbook': '4px 6px 0px rgba(42, 36, 38, 0.12)',
+            'scrapbook-pink': '5px 7px 0px #C82368',
+            'polaroid': '0 10px 25px -5px rgba(42, 36, 38, 0.15)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Vertical Pink Striped Hero Background (Inspired by Image 1) */
+    .hero-stripes {
+      background-color: #FADCE6;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #FADCE6 0px,
+        #FADCE6 64px,
+        #F5C6D6 64px,
+        #F5C6D6 128px
+      );
+    }
+
+    @media (max-width: 640px) {
+      .hero-stripes {
+        background-image: repeating-linear-gradient(
+          90deg,
+          #FADCE6 0px,
+          #FADCE6 36px,
+          #F5C6D6 36px,
+          #F5C6D6 72px
+        );
+      }
+    }
+
+    /* Subtle Cream Paper Grain Texture (Inspired by Image 2) */
+    .paper-canvas {
+      background-color: #FDFBF7;
+      background-image: radial-gradient(rgba(200, 35, 104, 0.08) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Washi Tape Effect */
+    .washi-tape {
+      background: rgba(203, 227, 220, 0.85);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      backdrop-filter: blur(2px);
+    }
+
+    .washi-tape-pink {
+      background: rgba(245, 198, 214, 0.85);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    /* Floating Animation for Folder Icons & Doodles */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+      50% { transform: translateY(-7px) rotate(var(--rot, 0deg)); }
+    }
+
+    .float-folder {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FDFBF7;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #F5C6D6;
+      border-radius: 9999px;
+      border: 2px solid #FDFBF7;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C82368;
+    }
+  </style>
+</head>
+<body class="paper-canvas text-charcoalInk font-sans antialiased selection:bg-blushStripe selection:text-magentaBold overflow-x-hidden">
+
+  <!-- Top Sage Mint Marquee/Header Bar (Inspired by Image 2's top strip) -->
+  <header class="sticky top-0 z-40 bg-sageBanner/95 backdrop-blur-md border-b border-charcoalInk/10 px-4 py-2.5">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <a href="#top" class="font-hand text-2xl sm:text-3xl font-bold text-charcoalInk tracking-wide hover:text-magentaBold transition-colors">
+        Natia’s Portfolio 
+      </a>
+
+      <!-- Quick Pill Navigation -->
+      <nav class="flex items-center gap-1.5 sm:gap-3 text-xs sm:text-sm font-semibold">
+        <a href="#about" class="px-3 py-1.5 rounded-full bg-creamPaper/80 hover:bg-magentaBold hover:text-white transition-all shadow-sm">about me</a>
+        <a href="#experience" class="px-3 py-1.5 rounded-full bg-creamPaper/80 hover:bg-magentaBold hover:text-white transition-all shadow-sm">experience</a>
+        <a href="#skills" class="px-3 py-1.5 rounded-full bg-creamPaper/80 hover:bg-magentaBold hover:text-white transition-all shadow-sm">skills</a>
+        <a href="#contact" class="px-3 py-1.5 rounded-full bg-magentaBold text-white hover:bg-magentaHover transition-all shadow-sm">connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HERO SECTION (Pink Vertical Stripes + Folders) ==================== -->
+  <section id="top" class="hero-stripes relative min-h-[84vh] flex flex-col items-center justify-center px-4 py-16 border-b-2 border-charcoalInk/10 overflow-hidden">
+
+    <!-- Floating Folder Icon 1: About Me (Top Left) -->
+    <a href="#about" style="--rot: -5deg;" class="float-folder group hidden md:flex flex-col items-center absolute top-14 left-[12%] lg:left-[16%] cursor-pointer focus:outline-none">
+      <div class="w-20 h-16 relative transition-transform duration-300 group-hover:scale-110">
+        <!-- Folder Tab & Body SVG -->
+        <svg viewBox="0 0 100 80" class="w-full h-full drop-shadow-md">
+          <path d="M5 18 C5 12, 10 8, 16 8 L36 8 L44 18 L86 18 C92 18, 96 22, 96 28 L96 68 C96 74, 92 78, 86 78 L14 78 C8 78, 5 74, 5 68 Z" fill="#C82368"/>
+          <rect x="10" y="25" width="80" height="48" rx="6" fill="#FDFBF7"/>
+          <path d="M5 32 L96 32 L96 68 C96 74, 92 78, 86 78 L14 78 C8 78, 5 74, 5 68 Z" fill="#F8A5C2"/>
+        </svg>
+      </div>
+      <span class="mt-1 font-hand text-xl font-bold text-charcoalInk bg-creamPaper/90 px-2.5 py-0.5 rounded-full shadow-sm group-hover:text-magentaBold">about me</span>
+    </a>
+
+    <!-- Floating Folder Icon 2: Work Experience (Top Right) -->
+    <a href="#experience" style="--rot: 6deg; animation-delay: 1s;" class="float-folder group hidden md:flex flex-col items-center absolute top-16 right-[12%] lg:right-[16%] cursor-pointer focus:outline-none">
+      <div class="w-20 h-16 relative transition-transform duration-300 group-hover:scale-110">
+        <svg viewBox="0 0 100 80" class="w-full h-full drop-shadow-md">
+          <path d="M5 18 C5 12, 10 8, 16 8 L36 8 L44 18 L86 18 C92 18, 96 22, 96 28 L96 68 C96 74, 92 78, 86 78 L14 78 C8 78, 5 74, 5 68 Z" fill="#C82368"/>
+          <rect x="10" y="25" width="80" height="48" rx="6" fill="#FDFBF7"/>
+          <path d="M5 32 L96 32 L96 68 C96 74, 92 78, 86 78 L14 78 C8 78, 5 74, 5 68 Z" fill="#F8A5C2"/>
+        </svg>
+      </div>
+      <span class="mt-1 font-hand text-xl font-bold text-charcoalInk bg-creamPaper/90 px-2.5 py-0.5 rounded-full shadow-sm group-hover:text-magentaBold">experience</span>
+    </a>
+
+    <!-- Floating Folder Icon 3: My Skills (Bottom Left) -->
+    <a href="#skills" style="--rot: 4deg; animation-delay: 1.8s;" class="float-folder group hidden md:flex flex-col items-center absolute bottom-14 left-[15%] lg:left-[20%] cursor-pointer focus:outline-none">
+      <div class="w-20 h-16 relative transition-transform duration-300 group-hover:scale-110">
+        <svg viewBox="0 0 100 80" class="w-full h-full drop-shadow-md">
+          <path d="M5 18 C5 12, 10 8, 16 8 L36 8 L44 18 L86 18 C92 18, 96 22, 96 28 L96 68 C96 74, 92 78, 86 78 L14 78 C8 78, 5 74, 5 68 Z" fill="#C82368"/>
+          <rect x="10" y="25" width="80" height="48" rx="6" fill="#FDFBF7"/>
+          <path d="M5 32 L96 32 L96 68 C96 74, 92 78, 86 78 L14 78 C8 78, 5 74, 5 68 Z" fill="#F8A5C2"/>
+        </svg>
+      </div>
+      <span class="mt-1 font-hand text-xl font-bold text-charcoalInk bg-creamPaper/90 px-2.5 py-0.5 rounded-full shadow-sm group-hover:text-magentaBold">my skills</span>
+    </a>
+
+    <!-- Floating Folder Icon 4: Contact / Socials (Bottom Right) -->
+    <a href="#contact" style="--rot: -6deg; animation-delay: 2.4s;" class="float-folder group hidden md:flex flex-col items-center absolute bottom-14 right-[15%] lg:right-[20%] cursor-pointer focus:outline-none">
+      <div class="w-20 h-16 relative transition-transform duration-300 group-hover:scale-110">
+        <svg viewBox="0 0 100 80" class="w-full h-full drop-shadow-md">
+          <path d="M5 18 C5 12, 10 8, 16 8 L36 8 L44 18 L86 18 C92 18, 96 22, 96 28 L96 68 C96 74, 92 78, 86 78 L14 78 C8 78, 5 74, 5 68 Z" fill="#C82368"/>
+          <rect x="10" y="25" width="80" height="48" rx="6" fill="#FDFBF7"/>
+          <path d="M5 32 L96 32 L96 68 C96 74, 92 78, 86 78 L14 78 C8 78, 5 74, 5 68 Z" fill="#F8A5C2"/>
+        </svg>
+      </div>
+      <span class="mt-1 font-hand text-xl font-bold text-charcoalInk bg-creamPaper/90 px-2.5 py-0.5 rounded-full shadow-sm group-hover:text-magentaBold">socials & contact</span>
+    </a>
+
+    <!-- Main Center Title Stack (Inspired by Image 1 'marketing' + script overlay) -->
+    <div class="relative text-center max-w-4xl mx-auto z-10 my-6">
+      <div class="inline-flex items-center gap-2 bg-creamPaper/90 border border-magentaBold/30 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-magentaBold mb-4 shadow-sm">
+        <span> public relations student</span>
+        <span>•</span>
+
+      </div>
+
+      <div class="relative inline-block">
+        <h1 class="font-display font-black lowercase text-5xl sm:text-7xl md:text-8xl lg:text-[6.2rem] leading-[0.92] tracking-tight text-magentaBold drop-shadow-sm select-none">
+          Natia jishkariani
+        </h1>
+        <!-- Delicate Handwritten Script Overlay -->
+        <span class="font-hand text-4xl sm:text-6xl md:text-7xl text-charcoalInk font-bold absolute -bottom-5 right-2 sm:-bottom-7 sm:right-6 -rotate-6 drop-shadow-[0_2px_2px_rgba(255,255,255,0.95)] pointer-events-none">
+          portfolio
+        </span>
+      </div>
+
+      <p class="mt-10 sm:mt-12 font-hand text-2xl sm:text-3xl font-bold text-charcoalInk tracking-wide">
+        by Natia • fashion, beauty, media & visual design
+      </p>
+
+      <!-- Mobile Folder Grid (Visible on Mobile/Tablet so folders are always accessible) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8 md:hidden max-w-md mx-auto">
+        <a href="#about" class="flex flex-col items-center p-2 bg-creamPaper/85 rounded-2xl shadow-sm active:scale-95 transition">
+          <span class="text-2xl">📁</span>
+          <span class="font-hand text-lg font-bold text-magentaBold">about me</span>
+        </a>
+        <a href="#experience" class="flex flex-col items-center p-2 bg-creamPaper/85 rounded-2xl shadow-sm active:scale-95 transition">
+          <span class="text-2xl">📂</span>
+          <span class="font-hand text-lg font-bold text-magentaBold">experience</span>
+        </a>
+        <a href="#skills" class="flex flex-col items-center p-2 bg-creamPaper/85 rounded-2xl shadow-sm active:scale-95 transition">
+          <span class="text-2xl">📸</span>
+          <span class="font-hand text-lg font-bold text-magentaBold">my skills</span>
+        </a>
+        <a href="#contact" class="flex flex-col items-center p-2 bg-creamPaper/85 rounded-2xl shadow-sm active:scale-95 transition">
+          <span class="text-2xl">💌</span>
+          <span class="font-hand text-lg font-bold text-magentaBold">connect</span>
+        </a>
+      </div>
+
+      <!-- Scroll Down Prompt -->
+      <div class="mt-10">
+        <a href="#about" class="inline-flex items-center gap-2 bg-magentaBold text-white font-semibold text-sm px-6 py-3 rounded-full shadow-scrapbook hover:bg-magentaHover hover:-translate-y-0.5 transition-all">
+          <span>open my scrapbook</span>
+          <span>↓</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. ABOUT ME SECTION (Scrapbook Collage + Digital Camera + What's in my bag?) ==================== -->
+  <section id="about" class="max-w-6xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+      <!-- Left Column: Bold 'about me' + Hand-drawn Star Doodle + Natia's Exact Bio -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="flex items-center gap-3 flex-wrap">
+          <h2 class="font-display font-black lowercase text-5xl sm:text-6xl text-magentaBold tracking-tight">
+            about me
+          </h2>
+          <!-- Hand-drawn 5-point pink star SVG (Inspired by Image 2) -->
+          <svg class="w-14 h-14 sm:w-16 sm:h-16 text-[#F26CA7] -rotate-6 shrink-0" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M50 8 L61 38 L93 38 L67 57 L77 88 L50 69 L23 88 L33 57 L7 38 L39 38 Z" fill="rgba(242, 108, 167, 0.18)" />
+            <path d="M48 12 L60 39 L90 40 L65 58 L74 85 L49 67 L25 84 L35 56 L11 39 L40 39 Z" />
+          </svg>
+        </div>
+
+        <!-- Editorial Paper Card with Natia's Exact Words -->
+        <div class="relative bg-white/90 border-2 border-charcoalInk/10 rounded-3xl p-6 sm:p-8 shadow-scrapbook space-y-4 text-base sm:text-[1.05rem] leading-relaxed text-charcoalInk">
+          <!-- Decorative Washi Tape at top -->
+          <div class="washi-tape w-28 h-6 absolute -top-3 left-8 -rotate-2 rounded-sm"></div>
+
+          <p class="font-medium text-lg text-charcoalInk">
+            Hello! I’m <span class="font-bold text-magentaBold">Natia</span>, a Public Relations student with a passion for creativity, communication, and storytelling.
+          </p>
+          <p>
+            I’m interested in the world of PR, marketing, fashion, beauty, and media. I enjoy exploring new ideas, creating visual content, and finding creative ways to communicate messages and connect with people.
+          </p>
+          <p>
+            I consider myself a creative, motivated, and curious person who is always eager to learn, develop new skills, and take on new challenges.
+          </p>
+          <p>
+I am also a makeup model with experience participating in various makeup masterclasses, beauty projects, and creative collaborations. I enjoy working with talented makeup artists, showcasing diverse makeup techniques and styles, and bringing creative beauty concepts to life. Passionate about the beauty industry, I am always open to new opportunities, collaborations, and artistic experiences.
+</p>
+          <p class="bg-blushLight/50 p-4 rounded-2xl border border-blushStripe font-medium">
+            My goal is to build a career in Public Relations, particularly in the beauty, fashion, and lifestyle industries, where I can combine my creativity with my passion for communication.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Retro Digital Camera + "What's in my bag?" Collage (Inspired by Image 2) -->
+      <div class="lg:col-span-6 space-y-10">
+
+        <!-- Retro Digital Camera Viewfinder Widget -->
+        <div class="relative bg-[#363335] text-white rounded-[2rem] p-4 sm:p-5 shadow-polaroid border-4 border-[#4A4648] max-w-md mx-auto lg:ml-auto rotate-1 hover:rotate-0 transition-transform duration-300">
+          <!-- Camera Top Shutter & Flash Bar -->
+          <div class="flex items-center justify-between mb-3 px-2">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-red-500 animate-pulse"></span>
+              <span class="text-xs font-mono tracking-widest text-gray-300 uppercase">DIGICAM • PR MOODBOARD</span>
+            </div>
+            <button id="shutterBtn" onclick="nextCameraPhoto()" class="bg-blushStripe text-charcoalInk hover:bg-magentaBold hover:text-white text-xs font-bold px-3 py-1 rounded-full transition-colors cursor-pointer active:scale-95">
+              SNAP NEXT 📸
+            </button>
+          </div>
+
+          <!-- Camera LCD Screen Grid -->
+          <div class="bg-[#1D1B1C] rounded-2xl p-3 border-2 border-gray-700 relative overflow-hidden">
+            <div id="cameraFlash" class="pointer-events-none absolute inset-0 bg-white opacity-0 transition-opacity duration-200 z-20"></div>
+
+            <!-- 2x2 Mini Aesthetic Grid inside Camera Screen -->
+            <div class="grid grid-cols-2 gap-2.5" id="cameraGrid">
+              <!-- Tile 1: Beauty Editorial -->
+              <div class="group relative rounded-xl overflow-hidden aspect-square bg-blushLight">
+                <img src="Photo.jpg"
+                     onerror="this.src='https://placehold.co/400x400/FADCE6/C82368?text=Beauty+PR'"
+                     alt="Beauty & Cosmetics Aesthetic"
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <span class="absolute bottom-1.5 left-1.5 bg-black/60 backdrop-blur-sm text-[10px] px-2 py-0.5 rounded-full"></span>
+              </div>
+
+              <!-- Tile 2: Fashion Styling -->
+              <div class="group relative rounded-xl overflow-hidden aspect-square bg-sageBanner">
+                <img src="Beauty.jpg"
+                     onerror="this.src='https://placehold.co/400x400/CBE3DC/2A2426?text=Fashion+Media'"
+                     alt="Fashion Editorial"
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <span class="absolute bottom-1.5 left-1.5 bg-black/60 backdrop-blur-sm text-[10px] px-2 py-0.5 rounded-full"></span>
+              </div>
+
+              <!-- Tile 3: Creative Collages & Flatlay -->
+              <div class="group relative rounded-xl overflow-hidden aspect-square bg-stickyYellow">
+                <img src="babypic.jpg"
+                     onerror="this.src='https://placehold.co/400x400/FFF5CC/2A2426?text=Visual+Design'"
+                     alt="Creative Visual Layout"
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <span class="absolute bottom-1.5 left-1.5 bg-black/60 backdrop-blur-sm text-[10px] px-2 py-0.5 rounded-full"></span>
+              </div>
+
+              <!-- Tile 4: Content Creation -->
+              <div class="group relative rounded-xl overflow-hidden aspect-square bg-softLilac">
+                <img src="masterclass.jpg"
+                     onerror="this.src='https://placehold.co/400x400/EFE7FA/C82368?text=Photography'"
+                     alt="Photography Camera"
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                <span class="absolute bottom-1.5 left-1.5 bg-black/60 backdrop-blur-sm text-[10px] px-2 py-0.5 rounded-full"></span>
+              </div>
+            </div>
+
+            <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono text-gray-400">
+              <span id="cameraCaption">MODE: BEAUTY & FASHION EDITORIAL</span>
+              <span>100% 🔋</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- "What's in my bag?" Interactive Scrapbook Collage with Custom SVG Tote, Curved Arrows & 5 Exact Items -->
+        <div class="relative bg-creamPaper border-2 border-dashed border-magentaBold/45 rounded-[2rem] p-5 sm:p-7 max-w-lg mx-auto lg:ml-auto shadow-scrapbook">
+          <!-- Decorative Washi Tape -->
+          <div class="washi-tape-pink w-24 h-5 absolute -top-2.5 right-8 rotate-3 rounded-sm"></div>
+
+          <div class="text-center mb-3">
+            <span class="font-hand text-3xl sm:text-4xl font-bold text-charcoalInk block">What’s in my bag?</span>
+            <p class="text-xs text-charcoalInk/70 font-medium">Tap or hover over each item around my tote to read more ✨</p>
+          </div>
+
+          <!-- Radial Scrapbook Layout: 5 Illustrated Stickers + Hand-Drawn Arrows + Central Tote Bag -->
+          <div class="relative pt-2 pb-1">
+            <!-- Top Arc: Headphones (Left) & Coffee (Right) -->
+            <div class="grid grid-cols-2 gap-3 items-end mb-1">
+              <!-- 3. Headphones -->
+              <button type="button" onclick="showBagNote('headphones')" onmouseenter="showBagNote('headphones')"
+                class="bag-item-btn group flex flex-col items-center p-2 rounded-2xl hover:bg-blushLight/60 focus:bg-blushLight/70 focus:outline-none transition-all cursor-pointer">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl p-2 shadow-sm border-2 border-charcoalInk/10 group-hover:border-magentaBold group-hover:-rotate-3 transition-all flex items-center justify-center">
+                  <!-- Custom Illustrated Headphones SVG -->
+                  <svg viewBox="0 0 80 80" class="w-full h-full">
+                    <path d="M18 44 C18 24, 62 24, 62 44" fill="none" stroke="#2A2426" stroke-width="5.5" stroke-linecap="round"/>
+                    <path d="M22 42 C22 28, 58 28, 58 42" fill="none" stroke="#F5C6D6" stroke-width="3" stroke-linecap="round"/>
+                    <rect x="11" y="40" width="13" height="22" rx="6.5" fill="#C82368" stroke="#2A2426" stroke-width="2.5"/>
+                    <rect x="56" y="40" width="13" height="22" rx="6.5" fill="#C82368" stroke="#2A2426" stroke-width="2.5"/>
+                    <circle cx="17.5" cy="51" r="2.5" fill="#FDFBF7"/>
+                    <circle cx="62.5" cy="51" r="2.5" fill="#FDFBF7"/>
+                  </svg>
+                </div>
+                <span class="font-hand text-lg sm:text-xl font-bold text-charcoalInk group-hover:text-magentaBold mt-1">Headphones</span>
+              </button>
+
+              <!-- 5. Coffee -->
+              <button type="button" onclick="showBagNote('coffee')" onmouseenter="showBagNote('coffee')"
+                class="bag-item-btn group flex flex-col items-center p-2 rounded-2xl hover:bg-blushLight/60 focus:bg-blushLight/70 focus:outline-none transition-all cursor-pointer">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl p-2 shadow-sm border-2 border-charcoalInk/10 group-hover:border-magentaBold group-hover:rotate-3 transition-all flex items-center justify-center">
+                  <!-- Custom Illustrated Iced/Hot Coffee Cup SVG -->
+                  <svg viewBox="0 0 80 80" class="w-full h-full">
+                    <path d="M25 14 Q28 8 25 4" fill="none" stroke="#C82368" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M40 13 Q43 7 40 3" fill="none" stroke="#C82368" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M53 15 Q56 9 53 5" fill="none" stroke="#C82368" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="20" y="19" width="40" height="7" rx="3.5" fill="#FDFBF7" stroke="#2A2426" stroke-width="2.5"/>
+                    <polygon points="24,26 56,26 51,68 29,68" fill="#D9A077" stroke="#2A2426" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polygon points="26,38 54,38 52.5,53 27.5,53" fill="#FADCE6" stroke="#2A2426" stroke-width="2"/>
+                    <path d="M40 42 C38 39.5, 34.5 41, 35.5 44 C36.5 46.5, 40 49, 40 49 C40 49, 43.5 46.5, 44.5 44 C45.5 41, 42 39.5, 40 42 Z" fill="#C82368"/>
+                  </svg>
+                </div>
+                <span class="font-hand text-lg sm:text-xl font-bold text-charcoalInk group-hover:text-magentaBold mt-1">Coffee</span>
+              </button>
+            </div>
+
+            <!-- Middle Row: Laptop (Left) + Central Tote Bag & Hand-Drawn Arrows + Phone (Right) -->
+            <div class="grid grid-cols-12 gap-1 items-center my-1">
+              <!-- 1. Laptop -->
+              <div class="col-span-4 flex justify-center">
+                <button type="button" onclick="showBagNote('laptop')" onmouseenter="showBagNote('laptop')"
+                  class="bag-item-btn group flex flex-col items-center p-1.5 rounded-2xl hover:bg-blushLight/60 focus:bg-blushLight/70 focus:outline-none transition-all cursor-pointer">
+                  <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl p-2 shadow-sm border-2 border-charcoalInk/10 group-hover:border-magentaBold group-hover:-rotate-3 transition-all flex items-center justify-center">
+                    <!-- Custom Illustrated Sleek Laptop SVG -->
+                    <svg viewBox="0 0 80 80" class="w-full h-full">
+                      <rect x="16" y="18" width="48" height="33" rx="4" fill="#FADCE6" stroke="#2A2426" stroke-width="2.5"/>
+                      <rect x="20" y="22" width="40" height="25" rx="2" fill="#FDFBF7"/>
+                      <line x1="25" y1="29" x2="45" y2="29" stroke="#C82368" stroke-width="2.5" stroke-linecap="round"/>
+                      <line x1="25" y1="35" x2="53" y2="35" stroke="#CBE3DC" stroke-width="2.5" stroke-linecap="round"/>
+                      <line x1="25" y1="41" x2="40" y2="41" stroke="#F5C6D6" stroke-width="2.5" stroke-linecap="round"/>
+                      <path d="M10 51 L70 51 L66 58 C65 59.5, 63.5 60, 62 60 L18 60 C16.5 60, 15 59.5, 14 58 Z" fill="#E5E0E2" stroke="#2A2426" stroke-width="2.5" stroke-linejoin="round"/>
+                    </svg>
+                  </div>
+                  <span class="font-hand text-lg sm:text-xl font-bold text-charcoalInk group-hover:text-magentaBold mt-1">Laptop</span>
+                </button>
+              </div>
+
+              <!-- Central Stylish Tote Bag + Hand-Drawn Curved Arrows -->
+              <div class="col-span-4 flex flex-col items-center justify-center relative">
+                <svg viewBox="0 0 150 145" class="w-32 h-32 sm:w-36 sm:h-36 drop-shadow-sm overflow-visible">
+                  <!-- Hand-drawn curved arrows pointing to all 5 items -->
+                  <!-- Arrow to Top-Left (Headphones) -->
+                  <path d="M42 42 Q26 24 14 14" fill="none" stroke="#2A2426" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2"/>
+                  <path d="M13 21 L13 13 L21 14" fill="none" stroke="#2A2426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                  <!-- Arrow to Top-Right (Coffee) -->
+                  <path d="M108 42 Q124 24 136 14" fill="none" stroke="#2A2426" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 2"/>
+                  <path d="M129 14 L137 13 L137 21" fill="none" stroke="#2A2426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                  <!-- Arrow to Mid-Left (Laptop) -->
+                  <path d="M30 78 Q14 76 3 72" fill="none" stroke="#2A2426" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M9 67 L2 72 L8 78" fill="none" stroke="#2A2426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                  <!-- Arrow to Mid-Right (Phone) -->
+                  <path d="M120 78 Q136 76 147 72" fill="none" stroke="#2A2426" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M142 67 L148 72 L141 78" fill="none" stroke="#2A2426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                  <!-- Arrow to Bottom (Makeup Essentials) -->
+                  <path d="M75 118 Q77 131 75 142" fill="none" stroke="#2A2426" stroke-width="2" stroke-linecap="round"/>
+                  <path d="M69 136 L75 143 L81 136" fill="none" stroke="#2A2426" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+                  <!-- Stylish Structured Tote Bag (Inspired by Image 2) -->
+                  <path d="M54 54 C54 28, 96 28, 96 54" fill="none" stroke="#2A2426" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M38 54 L112 54 L118 106 C119 113, 113 118, 106 118 L44 118 C37 118, 31 113, 32 106 Z" fill="#C88A55" stroke="#2A2426" stroke-width="2.8" stroke-linejoin="round"/>
+                  <path d="M38 54 L112 54 L108 72 L42 72 Z" fill="#B57642" stroke="#2A2426" stroke-width="2.2" stroke-linejoin="round"/>
+                  <!-- Gold Clasp & Cute Bag Charm -->
+                  <rect x="71" y="65" width="8" height="13" rx="3" fill="#FFF5CC" stroke="#2A2426" stroke-width="2"/>
+                  <circle cx="106" cy="60" r="5" fill="#F26CA7" stroke="#2A2426" stroke-width="1.8"/>
+                </svg>
+              </div>
+
+              <!-- 2. Phone -->
+              <div class="col-span-4 flex justify-center">
+                <button type="button" onclick="showBagNote('phone')" onmouseenter="showBagNote('phone')"
+                  class="bag-item-btn group flex flex-col items-center p-1.5 rounded-2xl hover:bg-blushLight/60 focus:bg-blushLight/70 focus:outline-none transition-all cursor-pointer">
+                  <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl p-2 shadow-sm border-2 border-charcoalInk/10 group-hover:border-magentaBold group-hover:rotate-3 transition-all flex items-center justify-center">
+                    <!-- Custom Illustrated Smartphone SVG -->
+                    <svg viewBox="0 0 80 80" class="w-full h-full">
+                      <rect x="23" y="10" width="34" height="60" rx="7" fill="#F5C6D6" stroke="#2A2426" stroke-width="2.5"/>
+                      <rect x="27" y="15" width="26" height="50" rx="4" fill="#FDFBF7"/>
+                      <rect x="35" y="17" width="10" height="2.5" rx="1.2" fill="#2A2426"/>
+                      <rect x="30" y="23" width="20" height="16" rx="3" fill="#FADCE6"/>
+                      <circle cx="40" cy="31" r="4" fill="#C82368"/>
+                      <rect x="30" y="43" width="9" height="9" rx="2" fill="#CBE3DC"/>
+                      <rect x="41" y="43" width="9" height="9" rx="2" fill="#FFF5CC"/>
+                      <line x1="30" y1="57" x2="50" y2="57" stroke="#2A2426" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <span class="font-hand text-lg sm:text-xl font-bold text-charcoalInk group-hover:text-magentaBold mt-1">Phone</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Bottom Center: 4. Makeup Essentials -->
+            <div class="flex justify-center mt-1">
+              <button type="button" onclick="showBagNote('makeup')" onmouseenter="showBagNote('makeup')"
+                class="bag-item-btn group flex flex-col items-center p-2 rounded-2xl hover:bg-blushLight/60 focus:bg-blushLight/70 focus:outline-none transition-all cursor-pointer">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white rounded-2xl p-2 shadow-sm border-2 border-charcoalInk/10 group-hover:border-magentaBold group-hover:-rotate-2 transition-all flex items-center justify-center">
+                  <!-- Custom Illustrated Lipstick & Blush Compact SVG -->
+                  <svg viewBox="0 0 80 80" class="w-full h-full">
+                    <!-- Compact Mirror / Blush -->
+                    <circle cx="48" cy="48" r="18" fill="#FADCE6" stroke="#2A2426" stroke-width="2.5"/>
+                    <circle cx="48" cy="48" r="12" fill="#F26CA7"/>
+                    <path d="M43 44 Q48 40 53 44" fill="none" stroke="#FDFBF7" stroke-width="2" stroke-linecap="round"/>
+                    <!-- Lipstick Tube -->
+                    <rect x="17" y="42" width="14" height="24" rx="2.5" fill="#2A2426"/>
+                    <rect x="19" y="34" width="10" height="8" fill="#FFF5CC" stroke="#2A2426" stroke-width="1.8"/>
+                    <path d="M20 34 L20 22 C20 19, 28 17, 28 21 L28 34 Z" fill="#C82368" stroke="#2A2426" stroke-width="1.8"/>
+                  </svg>
+                </div>
+                <span class="font-hand text-lg sm:text-xl font-bold text-charcoalInk group-hover:text-magentaBold mt-1">Makeup essentials</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Sticky Note Display Box Showing Natia's Exact Descriptions -->
+          <div id="bagNoteBox" class="mt-4 bg-stickyYellow/90 border-2 border-charcoalInk/15 rounded-2xl p-4 text-center shadow-sm transition-all duration-200">
+            <span id="bagNoteBadge" class="inline-block bg-magentaBold text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-1.5">
+              Bag Essential
+            </span>
+            <p id="bagNoteText" class="font-hand text-2xl sm:text-[1.6rem] leading-snug font-bold text-charcoalInk">
+              Laptop – for studying and keeping track of my assignments.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. WORK EXPERIENCE SECTION (Pinned Scrapbook Folder + Academic Focus) ==================== -->
+  <section id="experience" class="py-16 sm:py-20 px-4 sm:px-8 bg-sageBanner/35 border-y-2 border-charcoalInk/10">
+    <div class="max-w-5xl mx-auto">
+
+      <!-- Section Header + Sticker Badge -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <span class="font-hand text-2xl font-bold text-magentaBold block -mb-1">my journey so far</span>
+          <h2 class="font-display font-black lowercase text-4xl sm:text-6xl text-magentaBold tracking-tight">
+            work experience
+          </h2>
+        </div>
+
+        <div class="self-start sm:self-center bg-stickyYellow border-2 border-charcoalInk/20 px-4 py-2 rounded-full shadow-scrapbook rotate-2">
+          <span class="font-hand text-xl sm:text-2xl font-bold text-charcoalInk">work in progress ✨</span>
+        </div>
+      </div>
+
+      <!-- Folder-Styled Scrapbook Card with Natia's Exact Words -->
+      <div class="relative bg-creamPaper border-2 border-charcoalInk/15 rounded-3xl p-6 sm:p-10 shadow-scrapbook">
+        <!-- Decorative Top Folder Tab -->
+        <div class="hidden sm:block absolute -top-5 left-8 bg-creamPaper border-t-2 border-x-2 border-charcoalInk/15 px-6 py-1 rounded-t-2xl font-hand text-lg font-bold text-magentaBold">
+          chapter 01: building foundations
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- Natia's Exact Text -->
+          <div class="lg:col-span-7 space-y-4 text-base sm:text-[1.05rem] leading-relaxed">
+            <p class="font-hand text-2xl sm:text-3xl font-bold text-magentaBold">
+              Well… this section is still a work in progress!
+            </p>
+            <p>
+              Although I am at the beginning of my professional journey, I have been developing my skills through university projects, creative activities, and personal interests.
+            </p>
+            <p>
+              As a Public Relations student, I have gained experience in preparing presentations, developing communication strategies, creating campaign ideas, and working on different academic projects.
+            </p>
+            <p class="font-medium text-charcoalInk bg-blushLight/45 p-4 rounded-2xl border border-blushStripe">
+              I am eager to gain practical experience, explore new opportunities, and turn my creativity and knowledge into real-world skills.
+            </p>
+          </div>
+
+          <!-- Interactive Academic & PR Strengths Mini-Cards -->
+          <div class="lg:col-span-5 space-y-3">
+            <p class="font-hand text-2xl font-bold text-charcoalInk mb-2">University & Creative Focus Areas:</p>
+
+            <div class="p-4 rounded-2xl bg-blushLight/60 border border-magentaBold/20 hover:border-magentaBold transition-all">
+              <div class="flex items-center gap-2 font-bold text-magentaBold">
+                <span>📊</span>
+                <span>Preparing Presentations</span>
+              </div>
+              <p class="text-sm text-charcoalInk/85 mt-1">Structuring clear, visually engaging PR pitches and brand decks.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-sageBanner/60 border border-charcoalInk/15 hover:border-magentaBold transition-all">
+              <div class="flex items-center gap-2 font-bold text-charcoalInk">
+                <span></span>
+                <span>Communication Strategies</span>
+              </div>
+              <p class="text-sm text-charcoalInk/85 mt-1">Crafting audience-focused messaging for lifestyle, beauty, and media.</p>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-stickyYellow/70 border border-charcoalInk/15 hover:border-magentaBold transition-all">
+              <div class="flex items-center gap-2 font-bold text-charcoalInk">
+                <span></span>
+                <span>Creative Campaign Ideas</span>
+              </div>
+              <p class="text-sm text-charcoalInk/85 mt-1">Brainstorming fresh storytelling concepts and academic PR projects.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== 4. MY SKILLS SECTION (3 Polaroid / Scrapbook Cards) ==================== -->
+  <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <span class="font-hand text-2xl sm:text-3xl font-bold text-magentaBold">what i love creating</span>
+      <h2 class="font-display font-black lowercase text-5xl sm:text-6xl text-magentaBold tracking-tight mt-1">
+        my skills
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+
+      <!-- Skill Card 1: Photography -->
+      <article class="relative bg-white border-2 border-charcoalInk/10 rounded-3xl p-7 shadow-polaroid flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300">
+        <!-- Pink Washi Tape -->
+        <div class="washi-tape-pink w-24 h-6 absolute -top-3 left-1/2 -translate-x-1/2 -rotate-2 rounded-sm"></div>
+
+        <div>
+          <div class="w-14 h-14 rounded-2xl bg-blushLight flex items-center justify-center text-3xl mb-5 shadow-sm">
+            📸
+          </div>
+          <h3 class="font-display font-extrabold text-2xl text-magentaBold mb-3">
+            Photography
+          </h3>
+          <p class="text-charcoalInk/90 leading-relaxed text-[0.98rem]">
+            Photography is one of my creative interests. I enjoy capturing moments, experimenting with visuals, and sharing photos and videos from my everyday life. I actively manage my Instagram and TikTok channels, where I express my creativity through visual content.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-dashed border-charcoalInk/15 flex flex-wrap gap-1.5">
+          <span class="text-xs font-semibold bg-blushLight/70 text-magentaBold px-2.5 py-1 rounded-full">Instagram</span>
+          <span class="text-xs font-semibold bg-blushLight/70 text-magentaBold px-2.5 py-1 rounded-full">TikTok</span>
+          <span class="text-xs font-semibold bg-blushLight/70 text-magentaBold px-2.5 py-1 rounded-full">Telegram</span>
+        </div>
+      </article>
+
+      <!-- Skill Card 2: Design -->
+      <article class="relative bg-white border-2 border-charcoalInk/10 rounded-3xl p-7 shadow-polaroid flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300 md:translate-y-3">
+        <!-- Sage Washi Tape -->
+        <div class="washi-tape w-24 h-6 absolute -top-3 left-1/2 -translate-x-1/2 rotate-2 rounded-sm"></div>
+
+        <div>
+          <div class="w-14 h-14 rounded-2xl bg-sageBanner flex items-center justify-center text-3xl mb-5 shadow-sm">
+            🎨
+          </div>
+          <h3 class="font-display font-extrabold text-2xl text-magentaBold mb-3">
+            Design
+          </h3>
+          <p class="text-charcoalInk/90 leading-relaxed text-[0.98rem]">
+            I have a strong interest in different areas of design, from creating collages, interior concepts, layouts, and illustrations to designing Instagram stories, social media posts, logos, and posters. I love experimenting with different styles and turning ideas into visual creations.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-dashed border-charcoalInk/15 flex flex-wrap gap-1.5">
+          <span class="text-xs font-semibold bg-sageBanner/80 text-charcoalInk px-2.5 py-1 rounded-full">Collages & Layouts</span>
+          <span class="text-xs font-semibold bg-sageBanner/80 text-charcoalInk px-2.5 py-1 rounded-full">Social Stories</span>
+          <span class="text-xs font-semibold bg-sageBanner/80 text-charcoalInk px-2.5 py-1 rounded-full">Logos & Posters</span>
+        </div>
+      </article>
+
+      <!-- Skill Card 3: Always Learning -->
+      <article class="relative bg-white border-2 border-charcoalInk/10 rounded-3xl p-7 shadow-polaroid flex flex-col justify-between hover:-translate-y-1.5 transition-transform duration-300">
+        <!-- Pink Washi Tape -->
+        <div class="washi-tape-pink w-24 h-6 absolute -top-3 left-1/2 -translate-x-1/2 -rotate-1 rounded-sm"></div>
+
+        <div>
+          <div class="w-14 h-14 rounded-2xl bg-stickyYellow flex items-center justify-center text-3xl mb-5 shadow-sm">
+            ✨
+          </div>
+          <h3 class="font-display font-extrabold text-2xl text-magentaBold mb-3">
+            Always Learning
+          </h3>
+          <p class="text-charcoalInk/90 leading-relaxed text-[0.98rem]">
+            I’m naturally curious and always open to discovering new things, exploring creative fields, and developing my skills. I believe there is always something new to learn, try, and improve.
+          </p>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-dashed border-charcoalInk/15 flex flex-wrap gap-1.5">
+          <span class="text-xs font-semibold bg-stickyYellow text-charcoalInk px-2.5 py-1 rounded-full">Curiosity</span>
+          <span class="text-xs font-semibold bg-stickyYellow text-charcoalInk px-2.5 py-1 rounded-full">Creative Growth</span>
+          <span class="text-xs font-semibold bg-stickyYellow text-charcoalInk px-2.5 py-1 rounded-full">New Challenges</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== 5. SOCIAL CHANNELS & CONTACT FOOTER ==================== -->
+  <footer id="contact" class="hero-stripes border-t-2 border-charcoalInk/10 py-16 px-4 sm:px-8">
+    <div class="max-w-4xl mx-auto bg-creamPaper/95 backdrop-blur-sm border-2 border-charcoalInk/15 rounded-[2.25rem] p-8 sm:p-12 text-center shadow-scrapbook relative">
+
+      <span class="font-hand text-2xl sm:text-3xl font-bold text-magentaBold">let’s create & connect!</span>
+      <h2 class="font-display font-black lowercase text-4xl sm:text-5xl text-charcoalInk mt-1 mb-4">
+        find me online
+      </h2>
+      <p class="max-w-xl mx-auto text-charcoalInk/80 text-sm sm:text-base mb-8">
+        Follow along on my creative channels where I share everyday photography, design inspiration, and visual storytelling—or reach out for PR & creative collaborations!
+      </p>
+
+      <!-- Social Channel Pills (Instagram, TikTok, Telegram) -->
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-8">
+        <a href="https://www.instagram.com/_natiaaaa_?bqrl=Zmx4YzYxZTI5eTI4&utm_source=ig_contact_invite" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-white border-2 border-magentaBold/30 hover:border-magentaBold hover:bg-blushLight/40 px-5 py-3 rounded-full font-bold text-charcoalInk transition-all shadow-sm">
+          <span>📸</span>
+          <span>Instagram</span>
+        </a>
+
+        <a href="http://www.tiktok.com/@natiajishkariani_" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-white border-2 border-magentaBold/30 hover:border-magentaBold hover:bg-blushLight/40 px-5 py-3 rounded-full font-bold text-charcoalInk transition-all shadow-sm">
+          <span>🎬</span>
+          <span>TikTok</span>
+        </a>
+
+        <a href="https://www.linkedin.com/in/natia-jishkariani-398b9344b?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 bg-white border-2 border-magentaBold/30 hover:border-magentaBold hover:bg-blushLight/40 px-5 py-3 rounded-full font-bold text-charcoalInk transition-all shadow-sm">
+          <span></span>
+          <span>linkedin</span>
+        </a>
+      </div>
+
+      <!-- Interactive Say Hello / Copy Email Action -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <button onclick="openMessageModal()" class="bg-magentaBold hover:bg-magentaHover text-white font-bold px-7 py-3.5 rounded-full shadow-scrapbook transition-all cursor-pointer active:scale-95">
+          💌 Send Natia a Note
+        </button>
+        <button onclick="" class="bg-sageBanner hover:bg-sageBanner/80 text-charcoalInk font-bold px-6 py-3.5 rounded-full border border-charcoalInk/15 transition-all cursor-pointer active:scale-95">
+          📋 Copy Email Address
+        </button>
+      </div>
+
+      <!-- Feedback Toast (Replaces alert) -->
+      <div id="toastFeedback" class="hidden mt-4 inline-block bg-charcoalInk text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full">
+        Copied email to clipboard! ✨
+      </div>
+
+      <p class="mt-10 font-hand text-xl text-charcoalInk/70">
+        Designed with creativity & passion • Natia’s Public Relations Portfolio © 2026
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== INTERACTIVE MESSAGE MODAL (No alert/confirm used) ==================== -->
+  <div id="messageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoalInk/50 backdrop-blur-xs p-4">
+    <div class="bg-creamPaper border-2 border-magentaBold rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative animate-[fadeIn_0.2s_ease-out]">
+      <button onclick="closeMessageModal()" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-blushLight text-magentaBold font-bold hover:bg-magentaBold hover:text-white transition-colors cursor-pointer">
+        ✕
+      </button>
+
+      <h3 class="font-display font-black lowercase text-3xl text-magentaBold">say hello!</h3>
+      <p class="font-hand text-xl text-charcoalInk/80 mb-4">Leave a quick note for internships, PR projects, or creative collabs ✨</p>
+
+      <form onsubmit="handleNoteSubmit(event)" class="space-y-4 text-left">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-charcoalInk/70 mb-1">Your Name</label>
+          <input type="text" required placeholder="e.g. Sophie from Glow Beauty PR" class="w-full px-4 py-2.5 rounded-2xl border border-charcoalInk/20 bg-white focus:outline-none focus:border-magentaBold">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-charcoalInk/70 mb-1">Your Email</label>
+          <input type="email" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-2xl border border-charcoalInk/20 bg-white focus:outline-none focus:border-magentaBold">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-charcoalInk/70 mb-1">Message</label>
+          <textarea rows="3" required placeholder="Hi Natia! Loved your creative portfolio..." class="w-full px-4 py-2.5 rounded-2xl border border-charcoalInk/20 bg-white focus:outline-none focus:border-magentaBold"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-magentaBold hover:bg-magentaHover text-white font-bold py-3 rounded-full shadow-scrapbook transition-all cursor-pointer">
+          Send Message ✨
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Hidden Input for Reliable Clipboard Copy -->
+  <input type="text" id="hiddenEmailInput" value="natia.pr.creative@example.com" class="sr-only" readonly>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    // 1. "What's in my bag?" interactive notes with Natia's exact 5 descriptions
+    const bagNotes = {
+      laptop: {
+        label: "Essential 01 • Study & PR",
+        text: "Laptop – for studying and keeping track of my assignments."
+      },
+      phone: {
+        label: "Essential 02 • Social Media",
+        text: "Phone – to stay updated on the latest social media trends."
+      },
+      headphones: {
+        label: "Essential 03 • Inspiration",
+        text: "Headphones – for listening to interesting podcasts."
+      },
+      makeup: {
+        label: "Essential 04 • Beauty & Fashion",
+        text: "Makeup essentials – a reflection of my love for beauty and fashion."
+      },
+      coffee: {
+        label: "Essential 05 • Daily Fuel",
+        text: "Coffee – my little energy booster to get through the day!"
+      }
+    };
+
+    function showBagNote(itemKey) {
+      const noteText = document.getElementById('bagNoteText');
+      const noteBadge = document.getElementById('bagNoteBadge');
+      const noteBox = document.getElementById('bagNoteBox');
+      const selected = bagNotes[itemKey] || bagNotes.laptop;
+
+      noteBadge.textContent = selected.label;
+      noteText.textContent = selected.text;
+      noteBox.classList.add('scale-[1.02]');
+      setTimeout(() => noteBox.classList.remove('scale-[1.02]'), 180);
+    }
+
+    // 2. Retro Digital Camera Viewfinder Switcher
+    const moodboardSets = [
+      {
+        caption: "MODE: BEAUTY & FASHION EDITORIAL",
+        photos: [
+          { url: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=400&q=80", tag: "beauty pr ✨" },
+          { url: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=400&q=80", tag: "fashion 🎀" },
+          { url: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=400&q=80", tag: "visuals 🎨" },
+          { url: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=80", tag: "storytelling 🎞️" }
+        ]
+      },
+      {
+        caption: "MODE: LIFESTYLE & VISUAL CONTENT",
+        photos: [
+          { url: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=400&q=80", tag: "skincare & glow 🧴" },
+          { url: "https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&fit=crop&w=400&q=80", tag: "editorial style 👠" },
+          { url: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=400&q=80", tag: "campaigns 💡" },
+          { url: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=400&q=80", tag: "art & design 🖌️" }
+        ]
+      }
+    ];
+
+    let currentSetIndex = 0;
+
+    function nextCameraPhoto() {
+      const flash = document.getElementById('cameraFlash');
+      const grid = document.getElementById('cameraGrid');
+      const caption = document.getElementById('cameraCaption');
+
+      // Trigger camera flash effect
+      flash.classList.remove('opacity-0');
+      flash.classList.add('opacity-80');
+
+      setTimeout(() => {
+        flash.classList.remove('opacity-80');
+        flash.classList.add('opacity-0');
+      }, 160);
+
+      currentSetIndex = (currentSetIndex + 1) % moodboardSets.length;
+      const activeSet = moodboardSets[currentSetIndex];
+      caption.textContent = activeSet.caption;
+
+      grid.innerHTML = activeSet.photos.map(item => `
+        <div class="group relative rounded-xl overflow-hidden aspect-square bg-blushLight">
+          <img src="${item.url}"
+               onerror="this.src='https://placehold.co/400x400/FADCE6/C82368?text=Creative+PR'"
+               alt="${item.tag}"
+               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          <span class="absolute bottom-1.5 left-1.5 bg-black/60 backdrop-blur-sm text-[10px] px-2 py-0.5 rounded-full">${item.tag}</span>
+        </div>
+      `).join('');
+    }
+
+    // 3. Modal & Clipboard Helpers
+    function openMessageModal() {
+      const modal = document.getElementById('messageModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMessageModal() {
+      const modal = document.getElementById('messageModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleNoteSubmit(e) {
+      e.preventDefault();
+      closeMessageModal();
+      showToast("Thank you! Your message has been sent to Natia 💌");
+      e.target.reset();
+    }
+
+    function copyPortfolioEmail() {
+      const hiddenInput = document.getElementById('hiddenEmailInput');
+      hiddenInput.classList.remove('sr-only');
+      hiddenInput.select();
+      hiddenInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast("Copied email (natia.pr.creative@example.com) to clipboard! ✨");
+      } catch (err) {
+        showToast("Email: natia.pr.creative@example.com ✨");
+      }
+      hiddenInput.classList.add('sr-only');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastFeedback');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
